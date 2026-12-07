@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONNI-OPISKELIJA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fa;color:#102e50}
+header{background:#07539c;color:white;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold}
+header p{margin:7px 0 0;color:#e0edff}
+.profile{background:white;color:#07539c;padding:12px 18px;border-radius:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;background:#e8edf3;padding:14px 5%;position:sticky;top:0;z-index:2}
+nav button{border:0;border-radius:8px;padding:12px;background:white;color:#12385e;cursor:pointer;font-weight:bold}
+nav button:hover,.active{background:#0871bc!important;color:white!important}
+main{max-width:1250px;margin:30px auto;padding:0 20px}
+.welcome{background:#e2effa;padding:28px;border-radius:15px;margin-bottom:25px}
+h1{font-size:32px;margin:0 0 10px}
+.search{width:100%;padding:14px;border:1px solid #ccd9e5;border-radius:9px;font-size:16px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:white;padding:23px;border-radius:13px;box-shadow:0 3px 12px #163c6018;display:flex;flex-direction:column;min-height:180px}
+.icon{font-size:32px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{color:#4d5c6b;line-height:1.5;flex:1}
+.action{background:#0871bc;color:white;border:0;border-radius:7px;padding:11px 18px;cursor:pointer;font-size:15px}
+.action:hover{background:#064d8b}
+section.detail{display:none;background:white;padding:28px;border-radius:14px;margin-top:20px;line-height:1.7}
+.detail h2{color:#07539c}
+.back{background:#e5edf5;color:#07539c;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
+.chatbox{height:250px;overflow:auto;background:#f3f7fb;padding:15px;border-radius:10px;margin:15px 0}
+.message{background:#e1efff;padding:10px;border-radius:10px;margin:8px 0}
+footer{text-align:center;background:#e0e5eb;padding:22px;margin-top:40px;color:#40546a}
+input,button{font-family:inherit}
+@media(max-width:600px){header{padding:20px}h1{font-size:25px}nav{position:static}main{padding:0 13px}}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">☂ ONNI-OPISKELIJA</div>
+<p>Your student wellbeing platform</p>
+</div>
+<div class="profile">👤 My profile</div>
+</header>
+
+<nav>
+<button class="active" onclick="showHome(this)">🏠 Home</button>
+<button onclick="openService('benefits')">🏛 Benefits</button>
+<button onclick="openService('finance')">💶 Finance</button>
+<button onclick="openService('nature')">🌿 Nature</button>
+<button onclick="openService('chat')">🤖 Chatbot</button>
+<button onclick="openService('exercise')">🏃 Exercise</button>
+<button onclick="openService('events')">🎟 Events</button>
+<button onclick="openService('childcare')">👶 Childcare</button>
+<button onclick="openService('health')">✚ Healthcare</button>
+<button onclick="openService('tax')">📄 Tax information</button>
+</nav>
+
+<main>
+<div id="home">
+<div class="welcome">
+<h1>Welcome, Student! 👋</h1>
+<p>All your student services under one umbrella.</p>
+<input class="search" id="search" placeholder="🔍 Search for services..." oninput="filterCards()">
+</div>
+
+<div class="grid" id="cards">
+<div class="card" data-search="benefits grants student government">
+<div class="icon">🏛️</div><h3>Student Benefits</h3>
+<p>Discover grants, student support and available benefits.</p>
+<button class="action" onclick="openService('benefits')">Explore</button></div>
+
+<div class="card" data-search="finance money funding">
+<div class="icon">💶</div><h3>Financial Support</h3>
+<p>Find information about financial assistance for students.</p>
+<button class="action" onclick="openService('finance')">Explore</button></div>
+
+<div class="card" data-search="nature outdoors environment">
+<div class="icon">🌿</div><h3>Nature & Outdoors</h3>
+<p>Discover outdoor activities and nature experiences.</p>
+<button class="action" onclick="openService('nature')">Explore</button></div>
+
+<div class="card" data-search="chatbot help questions robot">
+<div class="icon">🤖</div><h3>Student Chatbot</h3>
+<p>Ask questions and get guidance about student services.</p>
+<button class="action" onclick="openService('chat')">Chat now</button></div>
+
+<div class="card" data-search="exercise sports fitness steps">
+<div class="icon">🏃</div><h3>Exercise & Rewards</h3>
+<p>Discover sports activities and ways to stay active.</p>
+<button class="action" onclick="openService('exercise')">Explore</button></div>
+
+<div class="card" data-search="events museum culture free">
+<div class="icon">🎟️</div><h3>Free Experiences</h3>
+<p>Find museums, cultural activities and free events.</p>
+<button class="action" onclick="openService('events')">Explore</button></div>
+
+<div class="card" data-search="childcare daycare family">
+<div class="icon">👶</div><h3>Free Childcare</h3>
+<p>Find information about childcare support for families.</p>
+<button class="action" onclick="openService('childcare')">Explore</button></div>
+
+<div class="card" data-search="health doctor medical healthcare">
+<div class="icon">✚</div><h3>Healthcare</h3>
+<p>Find healthcare information and student health services.</p>
+<button class="action" onclick="openService('health')">Explore</button></div>
+
+<div class="card" data-search="tax taxation income">
+<div class="icon">📄</div><h3>Tax Information</h3>
+<p>Learn about student taxation and relevant tax guidance.</p>
+<button class="action" onclick="openService('tax')">Explore</button></div>
+</div>
+</div>
+
+<section class="detail" id="detail">
+<button class="back" onclick="showHome()">← Back to homepage</button>
+<div id="detailContent"></div>
+</section>
+</main>
+
+<footer>© 2026 ONNI-OPISKELIJA | Student Wellbeing Application | Demo Project</footer>
+
+<script>
+const services={
+benefits:["🏛️ Student Benefits","Find information about student benefits, grants and available support. Check the eligibility conditions with the relevant official provider.","Visit the official student benefits provider for accurate information."],
+finance:["💶 Financial Support","Learn about financial support, grants and funding options during your studies.","Explore official financial support information."],
+nature:["🌿 Nature & Outdoors","Discover parks, walking routes, outdoor activities and nature experiences near you.","Plan an outdoor activity and take a break from studying."],
+chat:["🤖 Student Chatbot","Welcome! I am the ONNI student assistant. Ask me a question about student services.","chat"],
+exercise:["🏃 Exercise & Rewards","Explore sports, exercise opportunities and ways to maintain a healthy lifestyle.","Choose an activity and set a weekly exercise goal."],
+events:["🎟️ Free Experiences","Discover museums, cultural events and activities that may offer free student access.","Check admission conditions and student discounts before visiting."],
+childcare:["👶 Childcare","Find information about childcare services and support available to student families.","Contact your local childcare provider to check eligibility."],
+health:["✚ Healthcare","Find information about student healthcare, appointments and wellbeing support.","For urgent medical concerns, contact an appropriate healthcare service."],
+tax:["📄 Tax Information","Learn about student income, taxation and tax-related guidance.","Check your situation with the official tax authority."]
+};
+
+function openService(key){
+document.getElementById("home").style.display="none";
+const detail=document.getElementById("detail");
+detail.style.display="block";
+const s=services[key];
+let extra="";
+if(key==="chat"){
+extra=`<div class="chatbox" id="chatbox"><div class="message">Hello! 👋 How can I help you today?</div></div>
+<form onsubmit="sendMessage(event)">
+<input id="chatInput" class="search" placeholder="Type your question..." required>
+<button class="action" type="submit">Send</button></form>
+<p><small>This is a demonstration chatbot. It does not provide verified personal or official advice.</small></p>`;
+}else{
+extra=`<button class="action" onclick="alert('This is a student project demonstration. Connect an official service here in a future version.')">Learn more</button>`;
+}
+document.getElementById("detailContent").innerHTML=
+`<h2>${s[0]}</h2><p>${s[1]}</p>${extra}<p><small>${key!=="chat"?s[2]:""}</small></p>`;
+window.scrollTo(0,0);
+}
+
+function showHome(button){
+document.getElementById("home").style.display="block";
+document.getElementById("detail").style.display="none";
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+window.scrollTo(0,0);
+}
+
+function filterCards(){
+const q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.dataset.search.includes(q)?"flex":"none";
+});
+}
+
+function sendMessage(event){
+event.preventDefault();
+const input=document.getElementById("chatInput");
+const box=document.getElementById("chatbox");
+const question=input.value;
+box.innerHTML+=`<div class="message"><b>You:</b> ${escapeText(question)}</div>`;
+box.innerHTML+=`<div class="message"><b>ONNI Assistant:</b> Thanks for your question! I can help you explore the services on this demonstration website. Please check official providers for verified information.</div>`;
+input.value="";
+box.scrollTop=box.scrollHeight;
+}
+function escapeText(value){
+return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+</body>
+</html>
